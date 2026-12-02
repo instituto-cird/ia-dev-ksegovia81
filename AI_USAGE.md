@@ -112,3 +112,21 @@ Al cerrar cada laboratorio se completa una fila. Al final del programa, cada par
 | Lab 2 | | | | |
 | Lab 3 | | | | |
 | Lab 4 | | | | |
+
+## Entrada 004 · Repaso M2 · Spec Kit (reembolsos parciales)
+
+| Campo | Detalle |
+|---|---|
+| Fecha | 2026-12-02 |
+| Herramienta | Spec Kit 1.4.7 con GitHub Copilot (modo Agent); Claude (chat) como guía |
+| Nivel de autonomía | Copilot en modo Agent con permisos manuales: aprobé cada script una vez; rechacé un borrado de carpeta |
+| Para qué se usó | Instalar Spec Kit, crear la constitución y generar la primera especificación de reembolsos parciales; después, una prueba adicional sin mis criterios |
+| Qué hizo la IA | Propuso una constitución (TDD «no negociable», gobernanza) y generó dos specs (001 y 002) con su checklist |
+| Qué hubo que corregir o rehacer | Mis 3 preguntas abiertas se volvieron supuestos; faltó AMOUNT_EXCEEDS_BALANCE; inventó la meta del 95 % de usuarios (SC-004). Repetí el pedido para la prueba sin criterios |
+| Cómo se verificó | Leí ambos specs, comparé con mi archivo de criterios, busqué con grep marcadores y metas inventadas, y confirmé con diff que el spec 001 no cambió |
+| Qué decisión fue propia | Aprobar la constitución como [PROPUESTA IA] (no como decisión mía), no permitir el borrado de la carpeta, y no hacer merge |
+| Commit o PR | Rama m2/speckit-reembolso, sin PR |
+
+**Mi hipótesis antes de pedir:** Sin mis criterios, el agente inventará reglas y casi no hará preguntas.
+**Qué se cumplió:** Sí. En el spec 002 no hizo ninguna pregunta ni dejó [NEEDS CLARIFICATION]; decidió solo que las solicitudes pendientes no reducen el saldo y que la elegibilidad ya se valida.
+**Una cosa que el agente no respetó:** Le pedí no leer docs/ ni specs/, y leyó mi primer spec igual. Por eso la prueba no fue 100 % limpia.
