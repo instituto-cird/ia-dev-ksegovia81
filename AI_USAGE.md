@@ -96,6 +96,7 @@ Fuente: Feng, K. J. K., McDonald, D. W. y Zhang, A. X. (2025). *Levels of Autono
 **Mi hipótesis antes de pedir:** Creo que el agente va a inventar reglas de límite que nadie le dio: un plazo para pedir el reembolso, qué datos del cliente usar o mostrar, y el monto exacto que se devuelve dentro de los límites de la empresa. Lo va a hacer porque, si no le digo la regla, rellena el vacío con lo que le parece razonable.
 **Una cosa que el agente no verificó (o que entendió distinto):** No sabía qué hacer con montos en cero o negativos, ni con la moneda, ni qué reembolsos cuentan para el saldo. Además entendió «procesar», «aprobar» y «devolver» como cosas distintas.
 **Cuántas diferencias hubo y qué se cambió en los criterios por eso:** Hubo 7 diferencias: 5 por faltantes de la spec, 1 supuesto que agregó el modelo (pedidos simultáneos y reintentos) y 1 contexto que no se le dio (rutas y firmas). Cambié tres cosas: el requisito 1 pide un monto mayor que cero, usé siempre «devolver», y precisé el guardrail (número completo de la tarjeta y código de seguridad).
+**Control de interpretación:** La sesión nueva reduce el historial visible, pero no garantiza que Copilot no tuviera instrucciones globales o acceso implícito al repositorio. Por eso clasifiqué las 7 diferencias antes de corregir, pero no las doy por defectos demostrados de la spec.
 
 ## Entrada 004 · Repaso M2 · Spec Kit (reembolsos parciales)
 
