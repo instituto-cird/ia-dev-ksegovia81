@@ -133,6 +133,8 @@ Fuente: Feng, K. J. K., McDonald, D. W. y Zhang, A. X. (2025). *Levels of Autono
 
 **Limitación:** El borrador no lo escribí desde cero a mano: lo redactó Claude y yo lo revisé. En Copilot no vi la sección References; dijo «Completed 2 steps», así que pudo abrir el archivo con una herramienta en vez de recibirlo desde el inicio.
 
+**Pregunta de cierre (¿qué línea convertir en prueba?):** La línea «Montos de dinero con `Decimal`, nunca `float`». El agente puede olvidarla o no leerla, y con `float` los reembolsos pueden tener errores de centavos. Una prueba que verifique que los montos sean `Decimal` falla apenas alguien use `float`, aunque el agente no haya leído el AGENTS.md. (Respuesta propuesta por Claude; la revisé y la acepto.)
+
 <!-- Copiar el bloque de la entrada para cada nueva (001, 002…) -->
 
 ---
