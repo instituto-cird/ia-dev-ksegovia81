@@ -135,6 +135,22 @@ Fuente: Feng, K. J. K., McDonald, D. W. y Zhang, A. X. (2025). *Levels of Autono
 
 **Pregunta de cierre (¿qué línea convertir en prueba?):** La línea «Montos de dinero con `Decimal`, nunca `float`». El agente puede olvidarla o no leerla, y con `float` los reembolsos pueden tener errores de centavos. Una prueba que verifique que los montos sean `Decimal` falla apenas alguien use `float`, aunque el agente no haya leído el AGENTS.md. (Respuesta propuesta por Claude; la revisé y la acepto.)
 
+## Entrada 006 · M2 clase 2 · Reto plus: skill criterio-a-prueba
+
+| Campo | Detalle |
+|---|---|
+| Fecha | 2026-12-08 |
+| Herramienta | Claude (chat) como guía; GitHub Copilot en modo Ask, con Auto/Balance (modelo mostrado: MAI Code 2 Flash) |
+| Nivel de autonomía | Claude redactó la skill y sus ajustes; yo pegué, probé y repetí; Copilot solo respondió y no modificó archivos (git status vacío) |
+| Para qué se usó | Crear la skill `.github/skills/criterio-a-prueba/` y probarla con y sin ella en 3 tareas de reembolsos |
+| Qué hizo la IA | Claude propuso la skill, las 3 tareas, una lista de 8 puntos y calificó las respuestas; Copilot escribió una prueba pendiente por sesión |
+| Qué hubo que corregir o rehacer | La v1 falló en la tarea B (Copilot no escribió código). Ajusté el paso 6 (en una aprobación verificar solo `aprobado`, sin inventar claves) y el paso 7 (escribir el comando de pytest si no puede ejecutarlo) y repetí A, B y C con la v2 |
+| Cómo se verificó | 9 pruebas en sesiones nuevas, modo Ask, sin nombrar la skill. Puntaje sobre 8 por prueba: sin skill 6/6/6 = 18; skill v1 7/3/7 = 17; skill v2 7/8/8 = 23 de 24. Copilot cargó la skill solo en las 6 pruebas con skill |
+| Qué decisión fue propia | Mover la skill fuera de `.github/skills/` para probar sin ella y devolverla después; pedir repetir A y C con la v2 para comparar parejo |
+| Commit o PR | Rama m2/speckit-reembolso, sin PR |
+
+**Limitaciones:** Una sola prueba por tarea y versión, así que es una pista y no una prueba firme. La lista de 8 puntos la armó Claude y las respuestas las calificó él, no una persona ni un criterio independiente. En modo Auto el modelo pudo variar. El comando de pytest apareció en 2 de 3 pruebas con la v2. Con la v2, las pruebas de aprobación (B y C) solo verifican `aprobado`, no los montos del escenario, porque mi spec no define cómo se llaman el monto devuelto y el saldo restante: queda pendiente decidirlo en la spec.
+
 <!-- Copiar el bloque de la entrada para cada nueva (001, 002…) -->
 
 ---
