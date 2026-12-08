@@ -117,6 +117,22 @@ Fuente: Feng, K. J. K., McDonald, D. W. y Zhang, A. X. (2025). *Levels of Autono
 **Una cosa que el agente no respetó:** Le pedí no leer docs/ ni specs/, y leyó mi primer spec igual. Por eso la prueba no fue 100 % limpia.
 **Decisiones y supuestos del agente que acepté:** Que la constitución generada (con TDD «no negociable» y reglas de gobernanza) sirva como punto de partida, pero marcada como [PROPUESTA IA] hasta que yo la apruebe. Que la spec 001 sirva de base para `/speckit-clarify`, sabiendo que mis preguntas abiertas quedaron como supuestos y que la meta del 95 % (SC-004) la inventó el agente.
 
+## Entrada 005 · M2 clase 2 · AGENTS.md de LegacyPay
+
+| Campo | Detalle |
+|---|---|
+| Fecha | 2026-12-08 |
+| Herramienta | Claude (chat) como guía; GitHub Copilot en modo Ask (solo para comprobar) |
+| Nivel de autonomía | Claude dio un borrador y yo lo pegué y lo revisé; Copilot respondió preguntas sin modificar archivos |
+| Para qué se usó | Crear AGENTS.md, probar sus comandos y comprobar si Copilot lo encuentra |
+| Qué hizo la IA | Claude clasificó las 8 instrucciones del Paso 2 y redactó un borrador de 21 líneas con los comandos del README y las reglas de la lectura. Copilot contestó dos preguntas de prueba |
+| Qué hubo que corregir o rehacer | Mi primera pregunta a Copilot fue en modo Agent y no mostró referencias; la repetí en modo Ask con una pregunta que solo AGENTS.md podía responder |
+| Cómo se verificó | Corrí los 4 comandos uno por uno: sync sin errores, pytest 37 pasaron y 2 pendientes (xfailed), ruff All checks passed, mypy sin problemas en 3 archivos. Medí el archivo: 21 líneas, 771 bytes. Copilot en modo Ask respondió «Según AGENTS.md» |
+| Qué decisión fue propia | Aprobé borrar la carpeta vacía specs/001-partial-refunds; dejé fuera del archivo el ancho de línea porque Ruff ya lo controla (lo comprobé en pyproject.toml); marqué docs/adr/ como planificado |
+| Commit o PR | Rama m2/speckit-reembolso, sin PR |
+
+**Limitación:** El borrador no lo escribí desde cero a mano: lo redactó Claude y yo lo revisé. En Copilot no vi la sección References; dijo «Completed 2 steps», así que pudo abrir el archivo con una herramienta en vez de recibirlo desde el inicio.
+
 <!-- Copiar el bloque de la entrada para cada nueva (001, 002…) -->
 
 ---
